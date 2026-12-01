@@ -4,6 +4,7 @@
 
 - Put a self-contained **Claude web or Desktop** path at the top of the README, and state in `claude-app.md` that its steps need no helper, token, config edit or rules file. Token-related warnings now point only to the Claude Code and CLI/IDE path.
 - Retitle the local-agent prompt, point the test mirror at staging and the test raw URL, and keep the official target separate.
+- Set the README paste prompt to the test raw URL with `production`, and remove the test-repo banner and staging note from the README.
 - No changes to `setup.md`, the auth helper or the guarded-write rules.
 
 ## 1.0.5 — 2026-12-01
