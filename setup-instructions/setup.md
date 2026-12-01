@@ -1,20 +1,20 @@
-# Set up the wallee MCP server for any AI agent
+# Set up the wallee MCP server for local CLI/IDE agents
 
-**Version:** 1.0.2 · 2026-12-01  
+> **STOP — using Claude web, Claude Desktop, or ChatGPT?**
+>
+> Do **not** run this setup. Add the connector in the product UI:
+>
+> - **Claude:** Settings → Connectors → Add custom connector → `https://mcp.wallee.com/mcp` → [full steps](claude-app.md)
+> - **ChatGPT:** Plugins → **+** → Add custom MCP server → `https://mcp.wallee.com/mcp` → [full steps](chatgpt-app.md)
+>
+> The token helper below is only for local CLI/IDE clients, whose loopback OAuth callbacks wallee rejects today.
+
+**Version:** 1.0.3 · 2026-12-01  
 **Auth policy verified:** 2026-11-30
-**Audience:** the AI agent reading this file. A human pasted a prompt that points here.
-**Scope:** macOS, Linux and Windows; any MCP-compatible client that supports remote streamable HTTP, or stdio through the `mcp-remote` bridge.
+**Audience:** local CLI/IDE agents only — Claude Code, Codex CLI, Cursor, VS Code + Copilot, Gemini CLI, OpenCode, Kiro, Cline, Windsurf, Goose, Pi.
+**Scope:** macOS, Linux and Windows; remote streamable HTTP, or stdio through the `mcp-remote` bridge.
 
-## Choose your path
-
-| You are using | Do this |
-| --- | --- |
-| **Claude web or Claude Desktop app** | **Stop.** Add the wallee connector in **Settings → Connectors**. Do not run the token helper. Full steps: [claude-app.md](claude-app.md). |
-| **ChatGPT** | **Stop.** Add a custom MCP server in **Plugins**. Do not run the token helper. |
-| **Claude Code** (CLI or IDE extension) | Continue with this file. Claude Code uses a loopback OAuth callback, which wallee rejects today, so the token helper is required. |
-| Cursor, Codex, VS Code, Gemini CLI, OpenCode, Kiro, Cline, Windsurf, Goose, Pi, other | Continue with this file. |
-
-If you are not sure which Claude you are in: a browser tab on `claude.ai` or the Claude Desktop window is the **Claude app**; a terminal running `claude` or an IDE extension is **Claude Code**.
+**This file is for:** Claude Code, Codex CLI, Cursor, VS Code + Copilot, Gemini CLI, OpenCode, Kiro, Cline, Windsurf, Goose, Pi, or any other local MCP client. It is **not** for Claude web/Desktop or ChatGPT.
 
 ---
 
@@ -176,7 +176,7 @@ That means authorization-code flow with PKCE, public clients, and **no refresh-t
 
 Consequences:
 
-- **Claude (web or Desktop) and ChatGPT:** do not use this file's token flow. Add the connector in the product UI with the URL `https://mcp.wallee.com/mcp`. OAuth completes against an allowlisted callback. Stop here.
+- **Claude (web or Desktop) and ChatGPT:** stop. Use [Claude Settings → Connectors](claude-app.md) or [ChatGPT Plugins](chatgpt-app.md) with the URL `https://mcp.wallee.com/mcp`. Do not use this file's token flow.
 - **Every local CLI or IDE agent:** use Step 4. Do **not** run `mcp login`, `mcp add --oauth`, or a browser OAuth command from the client. It will fail at the redirect step.
 
 This file is versioned to wallee's policy as of **2026-11-30**. If wallee later enables loopback redirects or a refresh grant, prefer the client's native OAuth and keep Step 4 only as a fallback.

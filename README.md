@@ -4,6 +4,8 @@
 
 One setup file that connects any MCP-compatible coding agent to the wallee MCP server — Claude Code, Codex CLI, Cursor, VS Code + Copilot, Gemini CLI, OpenCode, Kiro, Cline, Windsurf, Goose, Pi, or anything else that speaks MCP.
 
+> **Using Claude web/Desktop or ChatGPT?** Do not use the token setup. Use [Claude Settings → Connectors](setup-instructions/claude-app.md) or [ChatGPT Plugins](setup-instructions/chatgpt-app.md). This repo's token flow is for local CLI/IDE agents only.
+
 
 ## Use it
 
@@ -19,7 +21,7 @@ Your default space is: <SPACE_NAME>
 
 Omit the last line if you do not want to work from a specific space. This can be defined during the interaction with the MCP. 
 
-> **Using the Claude app (web or Desktop) or ChatGPT?** Do not use this prompt. Add the connector in the product UI: [Claude steps](setup-instructions/claude-app.md), or ChatGPT **Plugins → Add custom MCP server**. The token flow is for local CLI/IDE clients only.
+> **Using the Claude app (web or Desktop) or ChatGPT?** Do not use this prompt. Add the connector in the product UI: [Claude steps](setup-instructions/claude-app.md), or [ChatGPT steps](setup-instructions/chatgpt-app.md). The token flow is for local CLI/IDE clients only.
 
 The agent will:
 
@@ -35,6 +37,7 @@ The agent will:
 | --- | --- |
 | `setup-instructions/setup.md` | The agent-executable install file. This is the URL in the product dialog. |
 | `setup-instructions/claude-app.md` | Native **Settings → Connectors** path for Claude web and Claude Desktop. No token helper. |
+| `setup-instructions/chatgpt-app.md` | Native **Plugins → Add custom MCP server** path for ChatGPT Business/Enterprise/Edu. No token helper. |
 | `setup-instructions/setup-troubleshooting.md` | Per-step error handling, client logs and escalation rules. |
 | `setup-instructions/onboarding-prompt.md` | Dialog copy (English and German), URL hosting rules and launch checklist. |
 | `rules/wallee-mcp-rules.md` | Guarded-write rules appended to the client's instruction file. |

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.3 — 2026-12-01
+
+- Make the local CLI/IDE scope the first thing in `setup.md`: the title, a STOP banner and the audience line now route Claude web/Desktop and ChatGPT to their connector UI.
+- Add `setup-instructions/chatgpt-app.md` with the native **Plugins → Add custom MCP server** path.
+- Update the README and onboarding prompt so hosted apps are never offered the token workaround.
+
 ## 1.0.2 — 2026-12-01
 
 - Add `setup-instructions/claude-app.md` with the native **Settings → Connectors** path for Claude web and Claude Desktop.

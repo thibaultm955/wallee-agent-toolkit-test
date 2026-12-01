@@ -1,6 +1,6 @@
 # Onboarding prompt for the wallee MCP server
 
-> **Do not show this prompt to Claude app or ChatGPT users.** Those clients use their own connector UI. Link Claude users to [`claude-app.md`](claude-app.md); link ChatGPT users to **Plugins → Add custom MCP server**. This prompt is only for local CLI/IDE agents — Claude Code, Codex, Cursor, VS Code, Gemini CLI, OpenCode, Kiro, Cline, Windsurf, Goose, Pi.
+> **Do not show this prompt to Claude app or ChatGPT users.** Those clients use their own connector UI. Link Claude users to [`claude-app.md`](claude-app.md); link ChatGPT users to [`chatgpt-app.md`](chatgpt-app.md). This prompt is only for local CLI/IDE agents — Claude Code, Codex, Cursor, VS Code, Gemini CLI, OpenCode, Kiro, Cline, Windsurf, Goose, Pi.
 
 This is the copy that goes in the product dialog — the equivalent of AWS's "Set up the Agent Toolkit" modal. It has two parts: a stable URL to `setup.md`, and a short prompt the user pastes into their agent.
 
@@ -42,7 +42,7 @@ If the file moves, update the dialog URL and the relative helper path in the sam
 The dialog shows a read-only text box with a copy button:
 
 ```
-Set up the wallee MCP server for this agent as follows:
+Set up the wallee MCP server for this local CLI/IDE agent as follows:
 https://raw.githubusercontent.com/wallee-payment/agent-toolkit/main/setup-instructions/setup.md
 
 Your wallee environment is: production
@@ -80,7 +80,7 @@ Optional lines:
 ## 3. Prompt template (German)
 
 ```
-Richten Sie den wallee MCP-Server für diesen Agenten wie folgt ein:
+Richten Sie den wallee MCP-Server für diesen lokalen CLI/IDE-Agenten wie folgt ein:
 https://raw.githubusercontent.com/wallee-payment/agent-toolkit/main/setup-instructions/setup.md
 
 Ihre wallee-Umgebung ist: Produktion
