@@ -675,7 +675,7 @@ The manifest is what makes renewal mechanical. Record every config file that rec
 
 ## Step 6 - Install the guarded-write rules
 
-The MCP server exposes read and write tools. The rules below keep the agent from moving money without an explicit, specific confirmation.
+The MCP server exposes read and write tools. The rules below keep the agent from moving money without an explicit, specific confirmation. This step is **recommended but optional**: if the user does not want their instruction file changed, skip it and record that in the manifest. The server entry still works, but write actions then rely on the client's own safeguards.
 
 ### 6.1 Rules file location
 
@@ -824,7 +824,7 @@ Then say:
 - `~/.wallee/wallee-mcp-token` - header value, mode 600.
 - `~/.wallee/wallee-mcp-token.raw` - bare token, mode 600.
 - `~/.wallee/install-manifest.json` - the list of files that changed.
-- The agent's MCP config entry and rules block.
+- The agent's MCP config entry and, if accepted, the rules block.
 
 ### 8.3 Security notes to pass on
 

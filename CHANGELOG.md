@@ -4,6 +4,7 @@
 
 - Mark the repository as a test mirror, not official wallee documentation, in the README and `SECURITY.md`.
 - Add a **Review before running** step to `setup.md`: syntax check, `--help`, and a metadata-only `start --dry-run` before the helper can register a client.
+- Make the rules-file append explicitly optional and consent-based.
 
 ## 1.0.3 — 2026-12-01
 
