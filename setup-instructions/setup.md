@@ -1,15 +1,14 @@
 # Set up the wallee MCP server for local CLI/IDE agents
 
-> **STOP — using Claude web, Claude Desktop, or ChatGPT?**
+> **STOP — confirm which client you are using before anything else.**
 >
-> Do **not** run this setup. Add the connector in the product UI:
->
-> - **Claude:** Settings → Connectors → Add custom connector → `https://mcp.wallee.com/mcp` → [full steps](claude-app.md)
-> - **ChatGPT:** Plugins → **+** → Add custom MCP server → `https://mcp.wallee.com/mcp` → [full steps](chatgpt-app.md)
+> - **Claude web or Claude Desktop app:** Do **not** run this setup. Add the connector in **Settings → Connectors** → `https://mcp.wallee.com/mcp` → [full steps](claude-app.md).
+> - **ChatGPT:** Do **not** run this setup. Add a custom MCP server in **Plugins** → `https://mcp.wallee.com/mcp` → [full steps](chatgpt-app.md).
+> - **Claude Code (terminal or IDE):** The Claude app's **Settings → Connectors** does **not** configure Claude Code. If you meant the Claude app, stop and use **Settings → Connectors**. If you explicitly need Claude Code, continue with this file.
 >
 > The token helper below is only for local CLI/IDE clients, whose loopback OAuth callbacks wallee rejects today.
 
-**Version:** 1.0.4 · 2026-12-01  
+**Version:** 1.0.5 · 2026-12-01  
 **Auth policy verified:** 2026-11-30
 **Audience:** local CLI/IDE agents only — Claude Code, Codex CLI, Cursor, VS Code + Copilot, Gemini CLI, OpenCode, Kiro, Cline, Windsurf, Goose, Pi.
 **Scope:** macOS, Linux and Windows; remote streamable HTTP, or stdio through the `mcp-remote` bridge.
@@ -83,6 +82,7 @@ Ask for all missing inputs in **one** message, then proceed autonomously. Do not
 
 ## How to run this file
 
+- **Before anything else, ask the user which client this is:** "Are you using the Claude app (web/Desktop), ChatGPT, or a local CLI/IDE agent?" If the answer is Claude app or ChatGPT, stop and give them the connector path from the top of this file. Do not run the helper. If the answer is Claude Code, confirm: "The Claude app's connector does not configure Claude Code. Do you want the local Claude Code setup?" Continue only on an explicit yes.
 - You are the installing agent. Run the commands yourself; do not hand the user a wall of commands.
 - Commands are shown for bash/zsh. On Windows, translate them to PowerShell equivalents (`Copy-Item`, `New-Item`, `Set-Content`, `Invoke-WebRequest`). The helper itself is cross-platform Node.js.
 - Before each step, say in one sentence what you will do, why, and which file will change.

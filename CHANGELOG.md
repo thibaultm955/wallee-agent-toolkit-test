@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.5 — 2026-12-01
+
+- Make the client choice a mandatory first question in `setup.md`, with an explicit Claude Code branch: the Claude app's Settings → Connectors does not configure Claude Code.
+- Add the same pre-flight check to the English and German onboarding prompts.
+
 ## 1.0.4 — 2026-12-01
 
 - Mark the repository as a test mirror, not official wallee documentation, in the README and `SECURITY.md`.

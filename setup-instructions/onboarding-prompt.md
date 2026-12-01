@@ -1,6 +1,6 @@
 # Onboarding prompt for the wallee MCP server
 
-> **Do not show this prompt to Claude app or ChatGPT users.** Those clients use their own connector UI. Link Claude users to [`claude-app.md`](claude-app.md); link ChatGPT users to [`chatgpt-app.md`](chatgpt-app.md). This prompt is only for local CLI/IDE agents — Claude Code, Codex, Cursor, VS Code, Gemini CLI, OpenCode, Kiro, Cline, Windsurf, Goose, Pi.
+> **Do not show this prompt to Claude app or ChatGPT users.** Those clients use their own connector UI. Link Claude users to [`claude-app.md`](claude-app.md); link ChatGPT users to [`chatgpt-app.md`](chatgpt-app.md). This prompt is only for local CLI/IDE agents — Claude Code, Codex, Cursor, VS Code, Gemini CLI, OpenCode, Kiro, Cline, Windsurf, Goose, Pi. If there is any doubt, the agent must ask before running anything.
 
 This is the copy that goes in the product dialog — the equivalent of AWS's "Set up the Agent Toolkit" modal. It has two parts: a stable URL to `setup.md`, and a short prompt the user pastes into their agent.
 
@@ -42,6 +42,8 @@ If the file moves, update the dialog URL and the relative helper path in the sam
 The dialog shows a read-only text box with a copy button:
 
 ```
+Before anything else, confirm the client. If this is the Claude app (web/Desktop) or ChatGPT, stop and use the connector UI: Claude → Settings → Connectors; ChatGPT → Plugins. This setup is for local CLI/IDE agents only.
+
 Set up the wallee MCP server for this local CLI/IDE agent as follows:
 https://raw.githubusercontent.com/wallee-payment/agent-toolkit/main/setup-instructions/setup.md
 
@@ -80,6 +82,8 @@ Optional lines:
 ## 3. Prompt template (German)
 
 ```
+Bestätigen Sie zuerst den Client. Wenn dies die Claude-App (Web/Desktop) oder ChatGPT ist, stoppen Sie und verwenden Sie die Connector-Oberfläche: Claude → Einstellungen → Connectoren; ChatGPT → Plugins. Dieses Setup ist nur für lokale CLI/IDE-Agenten.
+
 Richten Sie den wallee MCP-Server für diesen lokalen CLI/IDE-Agenten wie folgt ein:
 https://raw.githubusercontent.com/wallee-payment/agent-toolkit/main/setup-instructions/setup.md
 
