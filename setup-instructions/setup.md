@@ -1,3 +1,15 @@
+> **AGENT: READ THIS FIRST.** If you are running in the **Claude app (claude.ai in the browser or the Claude Desktop app)** or in **ChatGPT**, do **not** run any step in this file. Do not download or run any script, do not create or store a token, and do not edit any file. Reply to the user with exactly this:
+>
+> *"You're using the Claude app. You don't need a setup script. Add wallee as a connector:*
+> *1. Open Settings → Connectors → Add custom connector (on some versions: Customize → Connectors).*
+> *2. Name: `wallee`. URL: `https://mcp.wallee.com/mcp`. Leave the OAuth fields blank.*
+> *3. Select Add, sign in to wallee in the browser window, choose your space, and approve.*
+> *4. In a new conversation, select + → Connectors and turn on wallee."*
+>
+> If you are in ChatGPT, reply instead: *"Open Plugins → + → Add custom MCP server. Name: `wallee`. URL: `https://mcp.wallee.com/mcp`. Authentication: OAuth. Sign in, choose your space, then select Create as a plugin."*
+>
+> Only if you are a local CLI/IDE agent (Claude Code, Codex, Cursor, VS Code, Gemini CLI and similar) continue below.
+
 # Set up the wallee MCP server for local CLI/IDE agents
 
 > **STOP — confirm which client you are using before anything else.**
