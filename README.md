@@ -21,17 +21,19 @@ Full steps, including Team and Enterprise setup: [claude-app.md](setup-instructi
 
 The sections below are for local CLI/IDE agents only. They use a sign-in helper and store a 12-hour bearer token on your machine, so read [SECURITY.md](SECURITY.md) first.
 
-## Use it
+## Use it with a local coding agent
 
 Paste this into the agent:
 
 ```text
-Set up the wallee MCP server for this agent as follows:
-https://raw.githubusercontent.com/wallee-payment/agent-toolkit/main/setup-instructions/setup.md
+Set up the wallee MCP server for this local CLI/IDE agent as follows:
+https://raw.githubusercontent.com/thibaultm955/wallee-agent-toolkit-test/main/setup-instructions/setup.md
 
-Your wallee environment is: production
+Your wallee environment is: staging
 Your default space is: <SPACE_NAME>
 ```
+
+> **Test repo URL and staging:** this repository is the test mirror. Until the official repo is published, use the test URL above and staging. The official prompt will point at `wallee-payment/agent-toolkit` and production.
 
 Omit the last line if you do not want to work from a specific space. This can be defined during the interaction with the MCP. 
 
