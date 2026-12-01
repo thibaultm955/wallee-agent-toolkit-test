@@ -6,22 +6,32 @@ One setup file that connects any MCP-compatible coding agent to the wallee MCP s
 
 > **Test repository — not official wallee documentation.** Published under `thibaultm955/wallee-agent-toolkit-test` for evaluation. Do not use it against a production account. The official repository will be `wallee-payment/agent-toolkit`.
 
+## Start here: which client are you using?
+
+| You use | Do this now | Full steps |
+| --- | --- | --- |
+| **Claude web (claude.ai) or Claude Desktop app** | **Settings → Connectors → Add custom connector**, name `wallee`, URL `https://mcp.wallee.com/mcp`, sign in, choose your space. No install, no token, no config file. | [claude-app.md](setup-instructions/claude-app.md) |
+| **ChatGPT (Business, Enterprise or Edu)** | **Plugins → + → Add custom MCP server**, name `wallee`, URL `https://mcp.wallee.com/mcp`, OAuth, sign in, choose your space. | [chatgpt-app.md](setup-instructions/chatgpt-app.md) |
+| **Claude Code, Codex, Cursor, VS Code, Gemini CLI or another local agent** | Use the paste prompt in the section **Local CLI/IDE agents** below. | [setup.md](setup-instructions/setup.md) |
+
+Claude web, Claude Desktop and ChatGPT users should **not** download the helper script or run the paste prompt. Those steps are only for local agents.
+
 ## Claude web or Desktop app (no token, no install)
 
-If you use Claude at claude.ai or in the Claude Desktop app, you do not need the agent setup below. Add wallee as a connector:
+Add wallee as a connector:
 
 1. Open **Settings → Connectors → Add custom connector**.
 2. Name it `wallee` and enter the URL `https://mcp.wallee.com/mcp`.
 3. Sign in to wallee in the browser window that opens, and choose your space.
 4. In a conversation, select **+ → Connectors** and turn on **wallee**.
 
-Full steps, including Team and Enterprise setup: [claude-app.md](setup-instructions/claude-app.md). ChatGPT users: [chatgpt-app.md](setup-instructions/chatgpt-app.md).
+Team and Enterprise setup is in [claude-app.md](setup-instructions/claude-app.md). ChatGPT users: [chatgpt-app.md](setup-instructions/chatgpt-app.md).
 
-## Local coding agents (Claude Code, Codex, Cursor and others)
+## Local CLI/IDE agents (Claude Code, Codex, Cursor and others)
 
-The sections below are for local CLI/IDE agents only. They use a sign-in helper and store a 12-hour bearer token on your machine, so read [SECURITY.md](SECURITY.md) first.
+The sections below are for local CLI/IDE agents only. They use a sign-in helper and store a 12-hour bearer token on your machine, so read [SECURITY.md](SECURITY.md) first. If you are in the Claude web/Desktop app or ChatGPT, stop here and use the connector steps above.
 
-## Use it
+## Paste prompt for local agents
 
 Paste this into the agent:
 

@@ -2,6 +2,15 @@
 
 This is the **native** path. It uses Claude's connector OAuth flow and does **not** use the token helper, edit `~/.claude.json`, or append any rules file.
 
+## Do this right away
+
+1. In Claude, open **Settings → Connectors** (or **Customize → Connectors**) and select **Add custom connector**.
+2. Name: `wallee`. URL: `https://mcp.wallee.com/mcp`. Leave the OAuth fields blank.
+3. Select **Add**, sign in to wallee in the browser window, choose your space, and approve.
+4. In a new conversation, select **+ → Connectors** and turn on **wallee**.
+
+Do not download any helper script, create a token, or edit any file. Everything below is reference detail.
+
 > **Setting up for a Claude web or Desktop user? Read only this page.**
 > There is no helper to download, no token to copy, no config file to edit and no rules file to add. Sign-in happens in your browser, and Claude stores its own credentials. The token-related warnings in [`setup.md`](setup.md) and [`SECURITY.md`](../SECURITY.md) apply only to local Claude Code and other CLI/IDE clients, not to this path.
 

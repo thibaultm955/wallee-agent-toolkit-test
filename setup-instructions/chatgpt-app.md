@@ -2,6 +2,16 @@
 
 This is the **native** path for ChatGPT Business, Enterprise and Edu workspaces. It uses ChatGPT's custom MCP server OAuth flow and does **not** use the token helper or edit any local config.
 
+## Do this right away
+
+1. In ChatGPT (web or app), switch to your workspace and open **Plugins**.
+2. Select **+ → Add custom MCP server**.
+3. Name: `wallee`. Connection URL: `https://mcp.wallee.com/mcp`. Authentication: **OAuth**.
+4. Sign in to wallee, choose your space, approve, acknowledge the risk warning, and select **Create as a plugin**.
+5. In a new conversation, type `@` and select **wallee**.
+
+Do not download any helper script, create a token, or edit any file. If you are not an admin, ask your workspace admin to publish wallee for you. Everything below is reference detail.
+
 Use this page if you are in the **ChatGPT app or web**. If you are in **Claude Code**, **Codex**, **Cursor**, or another local CLI/IDE client, this page does not apply; use [`setup.md`](setup.md) instead.
 
 ## Before you start
