@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 — 2026-12-01
+
+- Add `setup-instructions/claude-app.md` with the native **Settings → Connectors** path for Claude web and Claude Desktop.
+- Add a **Choose your path** branch at the top of `setup.md`, routing Claude app and ChatGPT users to their connector UI instead of the token workaround.
+- Clarify that the token flow is only for local CLI/IDE clients such as Claude Code.
+
 ## 1.0.1 — 2026-12-01
 
 - Add `SECURITY.md` with the threat model, token-storage risks, the `claude.ai` callback rationale and the production recommendation.

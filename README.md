@@ -19,6 +19,8 @@ Your default space is: <SPACE_NAME>
 
 Omit the last line if you do not want to work from a specific space. This can be defined during the interaction with the MCP. 
 
+> **Using the Claude app (web or Desktop) or ChatGPT?** Do not use this prompt. Add the connector in the product UI: [Claude steps](setup-instructions/claude-app.md), or ChatGPT **Plugins → Add custom MCP server**. The token flow is for local CLI/IDE clients only.
+
 The agent will:
 
 1. Check for Node.js, which the sign-in helper uses.
@@ -32,6 +34,7 @@ The agent will:
 | Path | Purpose |
 | --- | --- |
 | `setup-instructions/setup.md` | The agent-executable install file. This is the URL in the product dialog. |
+| `setup-instructions/claude-app.md` | Native **Settings → Connectors** path for Claude web and Claude Desktop. No token helper. |
 | `setup-instructions/setup-troubleshooting.md` | Per-step error handling, client logs and escalation rules. |
 | `setup-instructions/onboarding-prompt.md` | Dialog copy (English and German), URL hosting rules and launch checklist. |
 | `rules/wallee-mcp-rules.md` | Guarded-write rules appended to the client's instruction file. |

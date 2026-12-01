@@ -1,9 +1,20 @@
 # Set up the wallee MCP server for any AI agent
 
-**Version:** 1.0.1 · 2026-12-01  
+**Version:** 1.0.2 · 2026-12-01  
 **Auth policy verified:** 2026-11-30
 **Audience:** the AI agent reading this file. A human pasted a prompt that points here.
 **Scope:** macOS, Linux and Windows; any MCP-compatible client that supports remote streamable HTTP, or stdio through the `mcp-remote` bridge.
+
+## Choose your path
+
+| You are using | Do this |
+| --- | --- |
+| **Claude web or Claude Desktop app** | **Stop.** Add the wallee connector in **Settings → Connectors**. Do not run the token helper. Full steps: [claude-app.md](claude-app.md). |
+| **ChatGPT** | **Stop.** Add a custom MCP server in **Plugins**. Do not run the token helper. |
+| **Claude Code** (CLI or IDE extension) | Continue with this file. Claude Code uses a loopback OAuth callback, which wallee rejects today, so the token helper is required. |
+| Cursor, Codex, VS Code, Gemini CLI, OpenCode, Kiro, Cline, Windsurf, Goose, Pi, other | Continue with this file. |
+
+If you are not sure which Claude you are in: a browser tab on `claude.ai` or the Claude Desktop window is the **Claude app**; a terminal running `claude` or an IDE extension is **Claude Code**.
 
 ---
 
@@ -115,7 +126,7 @@ Use the first row that matches the runtime you are executing in. Do not configur
 | Windsurf | `~/.codeium/windsurf/` exists | `~/.codeium/windsurf/mcp_config.json` |
 | Goose | `goose --version` | `~/.config/goose/config.yaml` |
 | Pi coding agent | `pi --version` | `~/.pi/agent/mcp.json` |
-| Claude Desktop | Desktop app installed | Prefer **Settings → Connectors**; see Step 5.3 |
+| Claude Desktop app | Desktop app installed | **Stop.** Use **Settings → Connectors**. See [claude-app.md](claude-app.md). |
 | Anything else | None of the above | Ask the user for the client name and its MCP config path. Use the universal fallback in Step 5.4. |
 
 On Windows, replace `~/` with `%USERPROFILE%\` and `~/.config/` with `%APPDATA%\`.
@@ -574,12 +585,7 @@ Pi expands `!command` at launch, so renewal only rewrites `~/.wallee/wallee-mcp-
 
 #### Claude Desktop or Claude web
 
-Use **Settings → Connectors → Add custom connector**:
-
-- Name: `wallee`
-- URL: `https://mcp.wallee.com/mcp`
-
-OAuth completes against Claude's allowlisted callback. Do not put a token in `claude_desktop_config.json` unless the user specifically needs the local desktop config; if they do, use the universal fallback.
+**Stop.** Do not configure a token. Use **Settings → Connectors → Add custom connector** with the URL `https://mcp.wallee.com/mcp`. Full steps for individual and organization-managed accounts: [claude-app.md](claude-app.md).
 
 ### 5.4 Universal fallback for any other client
 

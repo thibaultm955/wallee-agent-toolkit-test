@@ -1,5 +1,7 @@
 # Onboarding prompt for the wallee MCP server
 
+> **Do not show this prompt to Claude app or ChatGPT users.** Those clients use their own connector UI. Link Claude users to [`claude-app.md`](claude-app.md); link ChatGPT users to **Plugins → Add custom MCP server**. This prompt is only for local CLI/IDE agents — Claude Code, Codex, Cursor, VS Code, Gemini CLI, OpenCode, Kiro, Cline, Windsurf, Goose, Pi.
+
 This is the copy that goes in the product dialog — the equivalent of AWS's "Set up the Agent Toolkit" modal. It has two parts: a stable URL to `setup.md`, and a short prompt the user pastes into their agent.
 
 ---
