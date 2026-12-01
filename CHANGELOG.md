@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.4 — 2026-12-01
+
+- Mark the repository as a test mirror, not official wallee documentation, in the README and `SECURITY.md`.
+- Add a **Review before running** step to `setup.md`: syntax check, `--help`, and a metadata-only `start --dry-run` before the helper can register a client.
+
 ## 1.0.3 — 2026-12-01
 
 - Make the local CLI/IDE scope the first thing in `setup.md`: the title, a STOP banner and the audience line now route Claude web/Desktop and ChatGPT to their connector UI.

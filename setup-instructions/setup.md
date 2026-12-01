@@ -9,7 +9,7 @@
 >
 > The token helper below is only for local CLI/IDE clients, whose loopback OAuth callbacks wallee rejects today.
 
-**Version:** 1.0.3 · 2026-12-01  
+**Version:** 1.0.4 · 2026-12-01  
 **Auth policy verified:** 2026-11-30
 **Audience:** local CLI/IDE agents only — Claude Code, Codex CLI, Cursor, VS Code + Copilot, Gemini CLI, OpenCode, Kiro, Cline, Windsurf, Goose, Pi.
 **Scope:** macOS, Linux and Windows; remote streamable HTTP, or stdio through the `mcp-remote` bridge.
@@ -220,6 +220,18 @@ shasum -a 256 setup-instructions/setup.md scripts/wallee-mcp-auth.mjs
 Compare both lines with `SHA256SUMS`. On Linux use `sha256sum`; on Windows use `certutil -hashfile <file> SHA256`.
 
 If a hash does not match, stop. You may have a cached or summarized copy, or a tampered file.
+
+#### Review before running
+
+The helper is a single Node.js file. Before executing it:
+
+```bash
+node --check ~/.wallee/bin/wallee-mcp-auth.mjs
+node ~/.wallee/bin/wallee-mcp-auth.mjs --help
+node ~/.wallee/bin/wallee-mcp-auth.mjs start --dry-run --json
+```
+
+`start --dry-run` only reads the OAuth metadata from the wallee host. It does not register a client, open a browser, or exchange a token. Read the source; it contains no credentials and contacts only the hosts in `ALLOWED_HOSTS`.
 
 ### 4.2 Start the sign-in
 

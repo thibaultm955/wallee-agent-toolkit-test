@@ -1,6 +1,6 @@
 {
   "name": "wallee-agent-toolkit",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "private": true,
   "type": "module",
   "description": "Agent-executable setup for the wallee MCP server.",

@@ -4,6 +4,8 @@
 
 One setup file that connects any MCP-compatible coding agent to the wallee MCP server — Claude Code, Codex CLI, Cursor, VS Code + Copilot, Gemini CLI, OpenCode, Kiro, Cline, Windsurf, Goose, Pi, or anything else that speaks MCP.
 
+> **Test repository — not official wallee documentation.** Published under `thibaultm955/wallee-agent-toolkit-test` for evaluation. Do not use it against a production account. The official repository will be `wallee-payment/agent-toolkit`.
+
 > **Using Claude web/Desktop or ChatGPT?** Do not use the token setup. Use [Claude Settings → Connectors](setup-instructions/claude-app.md) or [ChatGPT Plugins](setup-instructions/chatgpt-app.md). This repo's token flow is for local CLI/IDE agents only.
 
 

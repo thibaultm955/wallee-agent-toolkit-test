@@ -2,6 +2,8 @@
 
 This repository connects an MCP client to the wallee MCP server. It is a **temporary workaround** for wallee's current OAuth redirect policy, not a finished production integration. Read this before using it with a production account.
 
+The public test repository (`thibaultm955/wallee-agent-toolkit-test`) is **not** the official wallee repository. Do not use it with production data. The official repository will be `wallee-payment/agent-toolkit`.
+
 ## At a glance
 
 | Concern | Current state | Suitable for production? |
