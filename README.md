@@ -6,8 +6,20 @@ One setup file that connects any MCP-compatible coding agent to the wallee MCP s
 
 > **Test repository — not official wallee documentation.** Published under `thibaultm955/wallee-agent-toolkit-test` for evaluation. Do not use it against a production account. The official repository will be `wallee-payment/agent-toolkit`.
 
-> **Using Claude web/Desktop or ChatGPT?** Do not use the token setup. Use [Claude Settings → Connectors](setup-instructions/claude-app.md) or [ChatGPT Plugins](setup-instructions/chatgpt-app.md). This repo's token flow is for local CLI/IDE agents only.
+## Claude web or Desktop app (no token, no install)
 
+If you use Claude at claude.ai or in the Claude Desktop app, you do not need the agent setup below. Add wallee as a connector:
+
+1. Open **Settings → Connectors → Add custom connector**.
+2. Name it `wallee` and enter the URL `https://mcp.wallee.com/mcp`.
+3. Sign in to wallee in the browser window that opens, and choose your space.
+4. In a conversation, select **+ → Connectors** and turn on **wallee**.
+
+Full steps, including Team and Enterprise setup: [claude-app.md](setup-instructions/claude-app.md). ChatGPT users: [chatgpt-app.md](setup-instructions/chatgpt-app.md).
+
+## Local coding agents (Claude Code, Codex, Cursor and others)
+
+The sections below are for local CLI/IDE agents only. They use a sign-in helper and store a 12-hour bearer token on your machine, so read [SECURITY.md](SECURITY.md) first.
 
 ## Use it
 
