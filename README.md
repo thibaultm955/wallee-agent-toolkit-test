@@ -34,20 +34,11 @@ The sections below are for local CLI/IDE agents only. They use a sign-in helper 
 Paste this into the agent:
 
 ```text
-If you are in the Claude app (claude.ai or Claude Desktop) or ChatGPT, do not run the setup. Tell me to add wallee in Settings → Connectors (Claude) or Plugins → Add custom MCP server (ChatGPT) with URL https://mcp.wallee.com/mcp instead.
-
-Otherwise, set up the wallee MCP server for this local CLI/IDE agent as follows:
+Set up the wallee MCP server for this agent as follows:
 https://raw.githubusercontent.com/thibaultm955/wallee-agent-toolkit-test/main/setup-instructions/setup.md
 
-Your wallee environment is: staging
-Your default space is: <SPACE_NAME>
+Your wallee environment is: production
 ```
-
-> **Test repo URL and staging:** this repository is the test mirror. Until the official repo is published, use the test URL above and staging. The official prompt will point at `wallee-payment/agent-toolkit` and production.
-
-Omit the last line if you do not want to work from a specific space. This can be defined during the interaction with the MCP. 
-
-> **Using the Claude app (web or Desktop) or ChatGPT?** Do not use this prompt. Add the connector in the product UI: [Claude steps](setup-instructions/claude-app.md), or [ChatGPT steps](setup-instructions/chatgpt-app.md). The token flow is for local CLI/IDE clients only.
 
 The agent will:
 
