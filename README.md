@@ -4,7 +4,6 @@
 
 One setup file that connects any MCP-compatible coding agent to the wallee MCP server — Claude Code, Codex CLI, Cursor, VS Code + Copilot, Gemini CLI, OpenCode, Kiro, Cline, Windsurf, Goose, Pi, or anything else that speaks MCP.
 
-This is the wallee equivalent of AWS's `setup-instructions/setup.md`: a public, stable URL that a user pastes into their agent, and the agent does the rest.
 
 ## Use it
 
@@ -18,12 +17,12 @@ Your wallee environment is: production
 Your default space is: <SPACE_NAME>
 ```
 
-Omit the last line if the user has not chosen a space; the agent will let them choose on the wallee consent screen.
+Omit the last line if you do not want to work from a specific space. This can be defined during the interaction with the MCP. 
 
 The agent will:
 
 1. Check for Node.js, which the sign-in helper uses.
-2. Open wallee in the browser so the user can sign in and choose a space.
+2. Open wallee in the browser so the user can sign in.
 3. Configure the wallee MCP server in the agent.
 4. Add guardrails for payment actions.
 5. Verify the connection with a read-only call.
@@ -52,36 +51,6 @@ There is no local server and no build step. wallee hosts the MCP endpoint at `ht
 
 Renewal re-runs the same auth flow with `--update-manifest`: the helper reads the old token, writes the new one, and replaces it only in the config files recorded during install. Clients that read the token file directly (Codex, Pi) need no config change at all.
 
-## Publish to GitHub
-
-The default URL assumes the repository is `wallee-payment/agent-toolkit` on `main`. If you publish under a different org or name, replace that URL in `setup-instructions/onboarding-prompt.md` and in this README.
-
-This folder is already a Git repository with an initial commit. Add the remote and push:
-
-```bash
-cd projects/wallee-agent-toolkit
-git remote add origin git@github.com:wallee-payment/agent-toolkit.git
-git push -u origin main
-```
-
-If you copied the folder without its `.git` directory, initialize it first:
-
-```bash
-git init -b main
-git add .
-git commit -m "Initial wallee agent toolkit"
-git remote add origin git@github.com:wallee-payment/agent-toolkit.git
-git push -u origin main
-```
-
-After the push, confirm the raw URL resolves without authentication:
-
-```bash
-curl -sS https://raw.githubusercontent.com/wallee-payment/agent-toolkit/main/setup-instructions/setup.md | head
-```
-
-It must return Markdown, not an HTML login page.
-
 ## Test locally
 
 Requires Node.js 18 or newer. No dependencies.
@@ -106,7 +75,7 @@ wallee's authorization server currently supports authorization-code + PKCE only,
 
 The helper performs the same public-client PKCE flow through an accepted callback, then gives the client a bearer token. It is a workaround for the redirect allowlist, not a replacement for OAuth.
 
-When wallee supports loopback redirects per RFC 8252 §7.3 and issues refresh tokens, simplify `setup.md` to the client's native `mcp login` flow and keep the helper as a fallback.
+When wallee supports loopback redirects per RFC 8252 §7.3 and issues refresh tokens, the `setup.md` will be updated to support the client's native `mcp login` flow and keep the helper as a fallback.
 
 ## Security
 
