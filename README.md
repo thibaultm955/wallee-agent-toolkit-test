@@ -34,7 +34,9 @@ The sections below are for local CLI/IDE agents only. They use a sign-in helper 
 Paste this into the agent:
 
 ```text
-Set up the wallee MCP server for this agent as follows:
+If you are in the Claude app (claude.ai or Claude Desktop) or ChatGPT, do not run the setup. Tell me to add wallee in Settings → Connectors (Claude) or Plugins → Add custom MCP server (ChatGPT) with URL https://mcp.wallee.com/mcp instead.
+
+Otherwise, set up the wallee MCP server for this agent as follows:
 https://raw.githubusercontent.com/wallee-payment/agent-toolkit/main/setup-instructions/setup.md
 
 Your wallee environment is: production

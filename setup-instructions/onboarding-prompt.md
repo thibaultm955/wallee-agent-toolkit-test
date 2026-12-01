@@ -42,7 +42,7 @@ If the file moves, update the dialog URL and the relative helper path in the sam
 The dialog shows a read-only text box with a copy button:
 
 ```
-Before anything else, confirm the client. If this is the Claude app (web/Desktop) or ChatGPT, stop and use the connector UI: Claude → Settings → Connectors; ChatGPT → Plugins. This setup is for local CLI/IDE agents only.
+If you are in the Claude app (claude.ai or Claude Desktop) or ChatGPT, do not run the setup. Tell the user to add wallee in Settings → Connectors (Claude) or Plugins → Add custom MCP server (ChatGPT) with URL https://mcp.wallee.com/mcp instead.
 
 Set up the wallee MCP server for this local CLI/IDE agent as follows:
 https://raw.githubusercontent.com/wallee-payment/agent-toolkit/main/setup-instructions/setup.md
