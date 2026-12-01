@@ -1,6 +1,6 @@
 # Set up the wallee MCP server for any AI agent
 
-**Version:** 1.0.0 · 2026-12-01  
+**Version:** 1.0.1 · 2026-12-01  
 **Auth policy verified:** 2026-11-30
 **Audience:** the AI agent reading this file. A human pasted a prompt that points here.
 **Scope:** macOS, Linux and Windows; any MCP-compatible client that supports remote streamable HTTP, or stdio through the `mcp-remote` bridge.
@@ -23,6 +23,17 @@ The workflow:
 This file does **not** create a payment, refund, void or capture. Verification is read-only.
 
 Per-step error handling lives in [setup-troubleshooting.md](setup-troubleshooting.md). If a step fails, open the matching section there, apply the resolution, then resume at that step.
+
+## Security trade-offs
+
+This flow is a workaround for wallee's current OAuth policy, not a finished integration. Before you start:
+
+- **Plaintext token.** The helper stores a bearer token in `~/.wallee/` and, for clients that require a literal header, in the client's MCP config. Mode `600` limits other OS users, not processes running as the same user, backups or settings sync.
+- **12-hour expiry.** There is no refresh grant. Renewal requires a browser approval; `--update-manifest` automates the config rewrite but not the sign-in.
+- **`claude.ai` callback.** Wallee currently accepts only `https://claude.ai/api/mcp/auth_callback`. The code is PKCE S256, single-use and state-checked, so `claude.ai` cannot redeem it without the local verifier.
+- **Production.** Wait for wallee-native OAuth (loopback + refresh) or a wallee-managed connector. Use staging and a dedicated test space for evaluation.
+
+Read [SECURITY.md](../SECURITY.md) before using a production account.
 
 ---
 
@@ -186,6 +197,18 @@ node ~/.wallee/bin/wallee-mcp-auth.mjs --help
 ```
 
 **Success:** the help text prints and lists the `start`, `finish`, `verify` and `status` commands.
+
+#### Verify the download
+
+If you downloaded this file instead of reading it in a browser, verify it before running anything. `SHA256SUMS` at the repository root lists the hashes:
+
+```bash
+shasum -a 256 setup-instructions/setup.md scripts/wallee-mcp-auth.mjs
+```
+
+Compare both lines with `SHA256SUMS`. On Linux use `sha256sum`; on Windows use `certutil -hashfile <file> SHA256`.
+
+If a hash does not match, stop. You may have a cached or summarized copy, or a tampered file.
 
 ### 4.2 Start the sign-in
 
@@ -791,6 +814,7 @@ Then say:
 - Config files that contain the token should be mode `600`. If the client syncs settings to the cloud (Cursor Settings Sync, VS Code Settings Sync), exclude the MCP config or disable sync for it.
 - The authorization code is PKCE-bound and single-use. The helper's `state` check prevents a callback from a different sign-in attempt.
 - Removing the token file revokes nothing on the server side. To revoke access, remove the connection in wallee, then delete the local token files.
+- Read [SECURITY.md](../SECURITY.md) for the full threat model, residual risks and the production recommendation.
 
 ### 8.4 Renewal (every 12 hours)
 

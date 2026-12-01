@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 — 2026-12-01
+
+- Add `SECURITY.md` with the threat model, token-storage risks, the `claude.ai` callback rationale and the production recommendation.
+- Add `SHA256SUMS` and a checksum-verification step so an agent can prove it downloaded the full document rather than a summary.
+- Add a security trade-offs section to `setup.md`.
+
 ## 1.0.0 — 2026-12-01
 
 - Initial public version.

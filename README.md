@@ -35,6 +35,8 @@ The agent will:
 | `setup-instructions/setup-troubleshooting.md` | Per-step error handling, client logs and escalation rules. |
 | `setup-instructions/onboarding-prompt.md` | Dialog copy (English and German), URL hosting rules and launch checklist. |
 | `rules/wallee-mcp-rules.md` | Guarded-write rules appended to the client's instruction file. |
+| `SECURITY.md` | Threat model, token storage, known limitations and the production recommendation. |
+| `SHA256SUMS` | Checksums for the setup documents and the auth helper. |
 | `scripts/wallee-mcp-auth.mjs` | OAuth 2.1 + PKCE helper. No credentials; mints a 12-hour bearer token. |
 | `test/` | Mock OAuth/MCP server and end-to-end tests. |
 | `.github/workflows/ci.yml` | Runs the tests on Node 18, 20 and 22. |
@@ -78,6 +80,8 @@ The helper performs the same public-client PKCE flow through an accepted callbac
 When wallee supports loopback redirects per RFC 8252 §7.3 and issues refresh tokens, the `setup.md` will be updated to support the client's native `mcp login` flow and keep the helper as a fallback.
 
 ## Security
+
+See [SECURITY.md](SECURITY.md) for the full threat model and known limitations.
 
 - The helper contains no credentials and talks only to `mcp.wallee.com` or `mcp.staging-wallee.com` and the authorization endpoints those hosts advertise.
 - The flow uses PKCE S256, a single-use code, and a `state` check.
