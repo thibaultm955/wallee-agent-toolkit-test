@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Put a self-contained **Claude web or Desktop** path at the top of the README, and state in `claude-app.md` that its steps need no helper, token, config edit or rules file. Token-related warnings now point only to the Claude Code and CLI/IDE path.
+- No changes to `setup.md`, the auth helper or the guarded-write rules.
+
 ## 1.0.5 — 2026-12-01
 
 - Make the client choice a mandatory first question in `setup.md`, with an explicit Claude Code branch: the Claude app's Settings → Connectors does not configure Claude Code.

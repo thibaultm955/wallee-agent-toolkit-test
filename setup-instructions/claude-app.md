@@ -2,6 +2,9 @@
 
 This is the **native** path. It uses Claude's connector OAuth flow and does **not** use the token helper, edit `~/.claude.json`, or append any rules file.
 
+> **Setting up for a Claude web or Desktop user? Read only this page.**
+> There is no helper to download, no token to copy, no config file to edit and no rules file to add. Sign-in happens in your browser, and Claude stores its own credentials. The token-related warnings in [`setup.md`](setup.md) and [`SECURITY.md`](../SECURITY.md) apply only to local Claude Code and other CLI/IDE clients, not to this path.
+
 Use this page if you are in **Claude web** (claude.ai) or the **Claude Desktop app**. If you are in **Claude Code** — the CLI or IDE extension — this page does not apply; use [`setup.md`](setup.md) instead.
 
 ## Before you start
